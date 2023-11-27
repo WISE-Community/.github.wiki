@@ -141,7 +141,7 @@ Restart Nginx.
 systemctl restart nginx
 ```
 
-### Install Java
+## Install Java
 
 ```
 sudo apt install openjdk-11-jdk-headless -y
