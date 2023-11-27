@@ -45,7 +45,7 @@ Inside the redis.conf file, change `supervised no` to `supervised systemd`
 sudo apt install nginx -y
 ```
 
-Run these commands to update /etc/nginx/nginx.conf settings
+Run these commands to update /etc/nginx/nginx.conf settings.
 
 ```
 sed 's/http {/http {\n        add_header ip $server_addr;/' -i /etc/nginx/nginx.conf
@@ -55,12 +55,12 @@ sed 's/TLSv1 //g' -i /etc/nginx/nginx.conf
 sed 's/TLSv1.1 //g' -i /etc/nginx/nginx.conf
 ```
 
-Delete the default link in /etc/nginx/sites-enabled
+Delete the default link in /etc/nginx/sites-enabled.
 ```
 rm /etc/nginx/sites-enabled/default
 ```
 
-Create the file /etc/nginx/sites-enabled/wise.conf and put the contents below into it
+Create the file /etc/nginx/sites-enabled/wise.conf and put the contents below into it.
 ```
 upstream tomcat {
   server 127.0.0.1:8080 fail_timeout=0;
@@ -105,7 +105,7 @@ server {
 }
 ```
 
-Create a wise-client folder
+Create a wise-client folder.
 ```
 mkdir /usr/share/nginx/html/wise-client
 ```
@@ -125,7 +125,7 @@ Move the client build file to the wise-client folder. For example if you downloa
 mv en-US.tar.gz /usr/share/nginx/html
 ```
 
-Unpack the build file
+Unpack the build file.
 ```
 cd /usr/share/nginx/html
 tar -xzf en-US.tar.gz
