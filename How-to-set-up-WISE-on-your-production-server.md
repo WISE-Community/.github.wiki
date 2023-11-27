@@ -130,7 +130,7 @@ mv en-US.tar.gz /usr/share/nginx/html
 ```
 Unpack the build file
 ```
-tar -czf en-US.tar.gz
+tar -xzf en-US.tar.gz
 ```
 Restart Nginx.
 ```
