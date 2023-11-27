@@ -60,7 +60,7 @@ Delete the default link in /etc/nginx/sites-enabled.
 rm /etc/nginx/sites-enabled/default
 ```
 
-Create the file /etc/nginx/sites-enabled/wise.conf and put the contents below into it.
+Create the file /etc/nginx/sites-enabled/wise.conf and put the contents below into it. Make sure to replace replace-with-website-address with your actual website address. This should be something like wise.berkeley.edu
 ```
 upstream tomcat {
   server 127.0.0.1:8080 fail_timeout=0;
