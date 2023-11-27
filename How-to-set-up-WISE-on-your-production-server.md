@@ -304,7 +304,7 @@ If you want to allow users to log in with their Google account you will need to 
 * google.clientSecret
 * google.tokens.dir
 
-### Restart Tomcat
+Restart Tomcat.
 ```
 systemctl restart tomcat
 ```
