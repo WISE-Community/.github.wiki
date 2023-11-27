@@ -33,12 +33,12 @@ FLUSH PRIVILEGES;
 ```
 sudo apt install redis-server -y
 ```
-
+Open the redis.conf file for editing
 ```
 sudo vim /etc/redis/redis.conf
 ```
 
-With the redis.conf file open, change
+Inside the redis.conf file, change
 ```supervised no```
 to
 ```supervised systemd```
