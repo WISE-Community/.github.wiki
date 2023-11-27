@@ -50,6 +50,66 @@ to
 sudo apt install nginx -y
 ```
 
+Run these commands to update /etc/nginx/nginx.conf settings
+
+```
+sed 's/http {/http {\n        add_header ip $server_addr;/' -i /etc/nginx/nginx.conf
+sed 's/include \/etc\/nginx\/sites-enabled\/\*;/include \/etc\/nginx\/sites-enabled\/\*;\n\n        ##\n        # Browser preferred language detection \(does NOT require AcceptLanguageModule\)\n        ##\n\n        map \$http_accept_language \$accept_language {\n                ~\*\^tr tr;\n                ~\*\^es es;\n                ~\*\^pt pt;\n                ~\*\^ja ja;\n                ~\*\^zh-Hans zh-Hans;\n                ~\*\^zh-Hant zh-Hant;\n                ~\*\^zh-CN zh-Hans;\n                ~\*\^zh-TW zh-Hant;\n        }/' -i /etc/nginx/nginx.conf
+sed 's/gzip on;/gzip on;\n        gzip_types text\/plain text\/xml image\/gif image\/jpeg image\/png image\/svg+xml application\/json application\/javascript application\/x-javascript text\/javascript text\/css;/' -i /etc/nginx/nginx.conf
+sed 's/TLSv1 //g' -i /etc/nginx/nginx.conf
+sed 's/TLSv1.1 //g' -i /etc/nginx/nginx.conf
+```
+
+Delete the default link in /etc/nginx/sites-enabled
+``
+rm /etc/nginx/sites-enabled/default
+```
+
+Create the file /etc/nginx/sites-enabled/wise.conf and put the contents below into it
+```
+upstream tomcat {
+  server 127.0.0.1:8080 fail_timeout=0;
+}
+
+server {
+  listen 80;
+  server_name replace-with-website-address;
+  charset utf-8;
+  access_log off;
+  rewrite ^/wise5/(.*)$ /assets/wise5/$1 last;
+
+  location ~ ^/(curriculum|studentuploads) {
+    root /opt/tomcat/webapps;
+    try_files $uri $uri/ =404;
+  }
+
+  location ~* ^/(admin|api|portal|projectIcons|websocket|teacher\/account\/info|teacher\/management|student\/account\/info|pages) {
+    include proxy_params;
+    proxy_pass http://tomcat;
+    client_max_body_size 50M;
+    proxy_set_header Upgrade $http_upgrade;
+    proxy_set_header Connection "upgrade";
+    proxy_set_header X-Forwarded-Proto https;
+  }
+
+  if ($accept_language ~ "(es|ja|pt|tr|zh-Hant|zh-Hans)") {
+    # Redirect "/" to Angular app in browser's preferred language
+    rewrite ^/$ /$accept_language permanent;
+  }
+
+  # Everything under the Angular app is always redirected to Angular in the correct language
+  location ~ ^/(es|ja|pt|tr|zh-Hant|zh-Hans) {
+      root /usr/share/nginx/html/wise-client;
+      try_files $uri /$1/index.html?$args;
+  }
+
+  location / {
+    root /usr/share/nginx/html/wise-client/en-US;
+    try_files $uri $uri/ /index.html;
+  }
+}
+```
+
 ### Install Java
 
 ```
