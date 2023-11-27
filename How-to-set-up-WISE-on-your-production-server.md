@@ -61,7 +61,7 @@ sed 's/TLSv1.1 //g' -i /etc/nginx/nginx.conf
 ```
 
 Delete the default link in /etc/nginx/sites-enabled
-``
+```
 rm /etc/nginx/sites-enabled/default
 ```
 
@@ -108,6 +108,11 @@ server {
     try_files $uri $uri/ /index.html;
   }
 }
+```
+
+### Restart Nginx
+```
+systemctl restart nginx
 ```
 
 ### Install Java
@@ -202,6 +207,21 @@ WantedBy=multi-user.target
 rm -rf /opt/tomcat/webapps/ROOT
 ```
 
+### Download wise.war
+```
+wget https://github.com/WISE-Community/WISE-API/releases/download/v1.0.0/wise.war
+```
+
+### Rename wise.war to ROOT.war
+```
+mv wise.war ROOT.war
+```
+
+### Move ROOT.war to the Tomcat webapps folder
+```
+mv ROOT.war /opt/tomcat/webapps
+```
+
 ### Add https to the Tomcat server.xml file
 ```
 sed 's/<Connector port="8080"/<Connector port="8080" scheme="https"/' -i $CATALINA_HOME/conf/server.xml
@@ -226,4 +246,35 @@ systemctl enable tomcat
 ```
 sudo -u tomcat -g tomcat mkdir /opt/tomcat/webapps/curriculum
 sudo -u tomcat -g tomcat mkdir /opt/tomcat/webapps/studentuploads
+```
+
+### Create application.properties
+```
+cp /opt/tomcat/webapps/ROOT/WEB-INF/classes/application_sample.properties /opt/tomcat/webapps/ROOT/WEB-INF/classes/application.properties
+```
+
+### Update application.properties
+Look through application.properites and set/update values appropriately. In particular make sure you update these values
+* wise.hostname
+* wise4.hostname
+* curriculum_base_dir
+* project_icons_base_dir
+* studentuploads_base_dir
+* spring.datasource.password
+
+If you want to receive emails when users fill out the contact form you will need to set these values
+* spring.mail.host
+* spring.mail.port
+* spring.mail.username
+* spring.mail.password
+* contact_email
+
+If you want to allow users to log in with their Google account you will need to set these values
+* google.clientId
+* google.clientSecret
+* google.tokens.dir
+
+### Restart Tomcat
+```
+systemctl restart tomcat
 ```
