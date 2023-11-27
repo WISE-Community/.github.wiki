@@ -20,10 +20,10 @@ Connect to mysql so you can run mysql commands.
 sudo mysql
 ```
 
-While in mysql, run these commands. Make sure to replace replace-this-with-a-password and remember the password for later.
+While in mysql, run these commands. Make sure to replace replace-this-with-a-password-for-the-database and remember the password for later.
 ```
 create database wise_database;
-CREATE USER 'wiseproduser'@'%' IDENTIFIED BY 'replace-this-with-a-password';
+CREATE USER 'wiseproduser'@'%' IDENTIFIED BY 'replace-this-with-a-password-for-the-database';
 GRANT ALL PRIVILEGES ON wise_database.* TO 'wiseproduser'@'%';
 FLUSH PRIVILEGES;
 ```
@@ -254,7 +254,7 @@ cp /opt/tomcat/webapps/ROOT/WEB-INF/classes/application_sample.properties /opt/t
 ```
 
 ### Update application.properties
-Look through application.properites and set/update values appropriately. In particular make sure you update these values
+Look through application.properites and set/update values appropriately. In particular make sure you update these values. For the spring.datasource.password value, use the replace-this-with-a-password-for-the-database you created earlier.
 * wise.hostname
 * wise4.hostname
 * curriculum_base_dir
