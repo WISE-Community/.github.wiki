@@ -110,28 +110,32 @@ server {
 }
 ```
 
-### Create a wise-client folder
+Create a wise-client folder
 ```
 mkdir /usr/share/nginx/html/wise-client
 ```
 
-### Download the client build
 On a web browser, go to the WISE-Client releases page.
 ```
 https://github.com/WISE-Community/WISE-Client/releases
 ```
+
 Find the release version you want and scroll down to the "Assets" section and right click on the "Build" link and choose "Copy link address". On your server, use wget to download the build file.
 ```
 wget replace-with-link-to-client-build-file
 ```
+
 Move the client build file to the wise-client folder. For example if you downloaded the en-US.tar.gz client build file, you would do this.
 ```
 mv en-US.tar.gz /usr/share/nginx/html
 ```
+
 Unpack the build file
 ```
+cd /usr/share/nginx/html
 tar -xzf en-US.tar.gz
 ```
+
 Restart Nginx.
 ```
 systemctl restart nginx
@@ -143,54 +147,54 @@ systemctl restart nginx
 sudo apt install openjdk-11-jdk-headless -y
 ```
 
-### Create Tomcat group
+### Install Tomcat
+
+Create Tomcat group.
 ```
 groupadd -g 1001 tomcat
 ```
 
-### Create tomcat user
+Create tomcat user.
 ```
 useradd -u 1001 -g tomcat -c "Apache Tomcat" -d $CATALINA_HOME -s /usr/sbin/nologin tomcat
 ```
 
-### Add ubuntu user to tomcat group
+Add ubuntu user to tomcat group.
 ```
 usermod -a -G tomcat ubuntu
 ```
 
-### Create Tomcat directory
+Create Tomcat directory.
 ```
 mkdir /opt/tomcat
 ```
 
-### Make tomcat user the owner of the tomcat directory
+Make tomcat user the owner of the tomcat directory.
 ```
 chown tomcat:tomcat /opt/tomcat
 ```
 
-### Download Tomcat 9
+Download Tomcat 9.
 ```
 wget -P /tmp https://archive.apache.org/dist/tomcat/tomcat-9/v9.0.82/bin/apache-tomcat-9.0.82.tar.gz
 ```
 
-### Unpack Tomcat 9
+Unpack Tomcat 9.
 ```
 tar xzvf /tmp/apache-tomcat-9.0.82.tar.gz -C /opt/tomcat --strip-components=1
 ```
 
-### Give tomcat user ownership of the tomcat directory contents
+Give tomcat user ownership of the tomcat directory contents.
 ```
 chown -R tomcat:tomcat /opt/tomcat
 ```
 
-### Give tomcat user execute permission on tomcat bin folder
+Give tomcat user execute permission on tomcat bin folder.
 ```
 chmod -R u+x /opt/tomcat/bin
 ```
 
-### Create the Tomcat service file
-
-Open the tomcat.service file for editing. This file does not exist yet.
+Create the Tomcat service file. Open the tomcat.service file for editing. Note this file does not exist yet.
 ```
 sudo vim /etc/systemd/system/tomcat.service
 ```
@@ -224,13 +228,12 @@ Restart=always
 WantedBy=multi-user.target
 ```
 
-### Remove the default Tomcat ROOT folder
+Remove the default Tomcat ROOT folder.
 ```
 rm -rf /opt/tomcat/webapps/ROOT
 ```
 
-### Download wise.war
-On a web browser, go to the WISE-API releases page.
+Download wise.war. On a web browser, go to the WISE-API releases page.
 ```
 https://github.com/WISE-Community/WISE-API/releases
 ```
@@ -240,55 +243,54 @@ Find the release version you want and scroll down to the "Assets" section and ri
 wget replace-with-link-to-api-build-file
 ```
 
-### Rename wise.war to ROOT.war
+Rename wise.war to ROOT.war.
 ```
 mv wise.war ROOT.war
 ```
 
-### Move ROOT.war to the Tomcat webapps folder
+Move ROOT.war to the Tomcat webapps folder.
 ```
 mv ROOT.war /opt/tomcat/webapps
 ```
 
-### Add https to the Tomcat server.xml file
+Add https to the Tomcat server.xml file.
 ```
 sed 's/<Connector port="8080"/<Connector port="8080" scheme="https"/' -i $CATALINA_HOME/conf/server.xml
 ```
 
-### Reload the daemon
+Reload the daemon.
 ```
 systemctl daemon-reload
 ```
 
-### Start Tomcat
+Start Tomcat.
 ```
 systemctl start tomcat
 ```
 
-### Enable Tomcat on startup
+Enable Tomcat on startup.
 ```
 systemctl enable tomcat
 ```
 
-### Create Tomcat curriculum and studentuploads folders
+Create Tomcat curriculum and studentuploads folders.
 ```
 sudo -u tomcat -g tomcat mkdir /opt/tomcat/webapps/curriculum
 sudo -u tomcat -g tomcat mkdir /opt/tomcat/webapps/studentuploads
 ```
 
-### Create application.properties
+Create application.properties.
 ```
 cp /opt/tomcat/webapps/ROOT/WEB-INF/classes/application_sample.properties /opt/tomcat/webapps/ROOT/WEB-INF/classes/application.properties
 ```
 
-### Update application.properties
-Look through application.properites and set/update values appropriately. In particular make sure you update these values. For the spring.datasource.password value, use the replace-this-with-a-password-for-the-database you created earlier.
-* wise.hostname
-* wise4.hostname
-* curriculum_base_dir
-* project_icons_base_dir
-* studentuploads_base_dir
-* spring.datasource.password
+Look through application.properites and set/update values appropriately. In particular make sure you update the values below.
+* wise.hostname (this should be something like https://wise.berkeley.edu)
+* wise4.hostname (this should be something like https://wise.berkeley.edu/legacy)
+* curriculum_base_dir (this should be /opt/tomcat/webapps/curriculum)
+* project_icons_base_dir (this should be /opt/tomcat/webapps/ROOT/projectIcons)
+* studentuploads_base_dir (this should be /opt/tomcat/webapps/studentuploads)
+* spring.datasource.password (this should be the replace-this-with-a-password-for-the-database you created earlier)
 
 If you want to receive emails when users fill out the contact form you will need to set these values
 * spring.mail.host
