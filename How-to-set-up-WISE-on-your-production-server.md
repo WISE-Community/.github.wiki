@@ -1,7 +1,7 @@
 ## Description
 This page contains the instructions on how to install WISE on your production server. These specific instructions are for installing WISE onto an Ubuntu server, but WISE should work on other types of Linux servers too.
 
-### Update Ubuntu
+## Update Ubuntu
 ```
 sudo apt update -y
 ```
@@ -9,7 +9,7 @@ sudo apt update -y
 sudo apt upgrade -y
 ```
 
-### Install MySQL
+## Install MySQL
 
 ```
 sudo apt install mysql-server -y
@@ -28,7 +28,7 @@ GRANT ALL PRIVILEGES ON wise_database.* TO 'wiseproduser'@'%';
 FLUSH PRIVILEGES;
 ```
 
-### Install Redis
+## Install Redis
 
 ```
 sudo apt install redis-server -y
@@ -44,7 +44,7 @@ to
 ```supervised systemd```
 
 
-### Install Nginx
+## Install Nginx
 
 ```
 sudo apt install nginx -y
@@ -147,7 +147,7 @@ systemctl restart nginx
 sudo apt install openjdk-11-jdk-headless -y
 ```
 
-### Install Tomcat
+## Install Tomcat
 
 Create Tomcat group.
 ```
