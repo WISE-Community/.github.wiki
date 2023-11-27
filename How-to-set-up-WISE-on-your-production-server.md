@@ -110,7 +110,29 @@ server {
 }
 ```
 
-### Restart Nginx
+### Create a wise-client folder
+```
+mkdir /usr/share/nginx/html/wise-client
+```
+
+### Download the client build
+On a web browser, go to the WISE-Client releases page.
+```
+https://github.com/WISE-Community/WISE-Client/releases
+```
+Find the release version you want and scroll down to the "Assets" section and right click on the "Build" link and choose "Copy link address". On your server, use wget to download the build file.
+```
+wget replace-with-link-to-client-build-file
+```
+Move the client build file to the wise-client folder. For example if you downloaded the en-US.tar.gz client build file, you would do this.
+```
+mv en-US.tar.gz /usr/share/nginx/html
+```
+Unpack the build file
+```
+tar -czf en-US.tar.gz
+```
+Restart Nginx.
 ```
 systemctl restart nginx
 ```
@@ -208,14 +230,14 @@ rm -rf /opt/tomcat/webapps/ROOT
 ```
 
 ### Download wise.war
-Go to the releases page in your web browser.
+On a web browser, go to the WISE-API releases page.
 ```
 https://github.com/WISE-Community/WISE-API/releases
 ```
 
 Find the release version you want and scroll down to the "Assets" section and right click on the "Build" link and choose "Copy link address". On your server, use wget to download the build file.
 ```
-wget replace-with-link-to-build-file
+wget replace-with-link-to-api-build-file
 ```
 
 ### Rename wise.war to ROOT.war
