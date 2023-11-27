@@ -37,7 +37,7 @@ Open the redis.conf file for editing.
 ```
 sudo vim /etc/redis/redis.conf
 ```
-Inside the redis.conf file, change `supervised no` to `supervised systemd`
+Inside the redis.conf file, change `supervised no` to `supervised systemd`.
 
 ## Install Nginx
 
