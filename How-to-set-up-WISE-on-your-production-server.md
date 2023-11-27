@@ -286,7 +286,7 @@ cp /opt/tomcat/webapps/ROOT/WEB-INF/classes/application_sample.properties /opt/t
 
 Look through application.properites and set/update values appropriately. In particular make sure you update the values below.
 * wise.hostname (this should be something like https\://wise.berkeley.edu)
-* wise4.hostname (this should be something like https://wise.berkeley.edu/legacy)
+* wise4.hostname (this should be something like https\://wise.berkeley.edu/legacy)
 * curriculum_base_dir (this should be /opt/tomcat/webapps/curriculum)
 * project_icons_base_dir (this should be /opt/tomcat/webapps/ROOT/projectIcons)
 * studentuploads_base_dir (this should be /opt/tomcat/webapps/studentuploads)
