@@ -208,8 +208,14 @@ rm -rf /opt/tomcat/webapps/ROOT
 ```
 
 ### Download wise.war
+Go to the releases page in your web browser.
 ```
-wget https://github.com/WISE-Community/WISE-API/releases/download/v1.0.0/wise.war
+https://github.com/WISE-Community/WISE-API/releases
+```
+
+Find the release version you want and scroll down to the "Assets" section and right click on the "Build" link and choose "Copy link address". On your server, use wget to download the build file.
+```
+wget replace-with-link-to-build-file
 ```
 
 ### Rename wise.war to ROOT.war
