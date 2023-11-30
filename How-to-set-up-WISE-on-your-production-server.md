@@ -115,12 +115,12 @@ On a web browser, go to the WISE-Client releases page.
 https://github.com/WISE-Community/WISE-Client/releases
 ```
 
-Find the release version you want and scroll down to the "Assets" section and right click on the "Build" link and choose "Copy link address". On your server, use wget to download the build file.
+Find the release version you want and scroll down to the "Assets" section and right click on the "English build" link (or any other language build) and choose "Copy link address". On your server, use wget to download the build file.
 ```
 wget replace-with-link-to-client-build-file
 ```
 
-Move the client build file to the wise-client folder. For example if you downloaded the en-US.tar.gz client build file, you would do this.
+Move the client build file to the wise-client folder. For example if you downloaded the "English Build" which gave you the en-US.tar.gz file, you would do this.
 ```
 mv en-US.tar.gz /usr/share/nginx/html
 ```
