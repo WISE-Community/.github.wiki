@@ -122,12 +122,12 @@ wget replace-with-link-to-client-build-file
 
 Move the client build file to the wise-client folder. For example if you downloaded the "English Build" which gave you the en-US.tar.gz file, you would do this.
 ```
-mv en-US.tar.gz /usr/share/nginx/html
+mv en-US.tar.gz /usr/share/nginx/html/wise-client
 ```
 
 Unpack the build file.
 ```
-cd /usr/share/nginx/html
+cd /usr/share/nginx/html/wise-client
 tar -xzf en-US.tar.gz
 ```
 
