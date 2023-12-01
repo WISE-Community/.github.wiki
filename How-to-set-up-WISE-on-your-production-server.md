@@ -110,10 +110,7 @@ Create a wise-client folder.
 mkdir /usr/share/nginx/html/wise-client
 ```
 
-On a web browser, go to the WISE-Client releases page.
-```
-https://github.com/WISE-Community/WISE-Client/releases
-```
+On a web browser, go to the [WISE-Client releases page](https://github.com/WISE-Community/WISE-Client/releases).
 
 Find the release version you want and scroll down to the "Assets" section and right click on the "English build" link (or any other language build) and choose "Copy link address". On your server, use wget to download the build file.
 ```
@@ -228,10 +225,7 @@ Remove the default Tomcat ROOT folder.
 rm -rf /opt/tomcat/webapps/ROOT
 ```
 
-Download wise.war. On a web browser, go to the WISE-API releases page.
-```
-https://github.com/WISE-Community/WISE-API/releases
-```
+Download wise.war. On a web browser, go to the [WISE-API releases page](https://github.com/WISE-Community/WISE-API/releases).
 
 Find the release version you want and scroll down to the "Assets" section and right click on the "Build" link and choose "Copy link address". On your server, use wget to download the build file.
 ```
